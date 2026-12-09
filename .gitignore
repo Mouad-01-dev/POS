@@ -1,0 +1,16 @@
+# Fichiers sensibles / locaux
+config/config.local.php
+
+# Uploads (garder le dossier)
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Sauvegardes générées
+*.bak
+*.sql.backup
