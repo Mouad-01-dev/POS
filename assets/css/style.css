@@ -1,0 +1,8 @@
+﻿/* assets/css/style.css - styles simples pour Sellio */
+body { font-family: Arial, Helvetica, sans-serif; }
+.container-app { max-width: 1200px; margin: 0 auto; }
+.table-simple th, .table-simple td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 12px; color: white; }
+.badge-red { background: #dc2626; }
+.badge-green { background: #16a34a; }
+.badge-blue { background: #2563EB; }
