@@ -3,9 +3,9 @@
 -- Base de données MySQL (utf8mb4)
 -- ============================================
 
-DROP DATABASE IF EXISTS sellio;
-CREATE DATABASE sellio CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE sellio;
+DROP DATABASE IF EXISTS sellio_db;
+CREATE DATABASE sellio_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE sellio_db;
 
 -- ----------------------------
 -- Table: utilisateurs
@@ -596,4 +596,5 @@ INSERT INTO mouvements_stock (id,produit_id,type,quantite,motif,date_mouvement) 
 (93,9,'sortie',1,'Vente #39','2026-05-07 21:33:00'),
 (94,10,'sortie',1,'Vente #40','2026-05-08 22:40:00'),
 (95,11,'sortie',2,'Vente #40','2026-05-08 22:40:00');
+
 
