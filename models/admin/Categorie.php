@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // models/admin/Categorie.php
 
 class Categorie {

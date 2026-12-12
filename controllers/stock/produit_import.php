@@ -13,7 +13,7 @@ if (isset($_POST['submit'])) {
         $ligneNum = 0; $importes = 0;
         while (($data = fgetcsv($file, 1000, ',')) !== false) {
             $ligneNum++;
-            if ($ligneNum == 1) { continue; } // ent?te
+            if ($ligneNum == 1) { continue; } // entête
             // format: nom,code_barres,prix_achat,prix_vente,stock,seuil_alerte,date_peremption,categorie_id
             $nom = isset($data[0]) ? trim($data[0]) : '';
             $code = isset($data[1]) ? trim($data[1]) : '';

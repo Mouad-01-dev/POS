@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // controllers/login.php
 // Traitement de la connexion (style TP)
 
@@ -29,16 +29,23 @@ if (isset($_POST["submit"])) {
     $passwordValue = $_POST["password"];
 
     if (empty($emailValue) || empty($passwordValue)) {
-        $errorMesage = "All fields must be filled out!";
+        $errorMesage = "Tous les champs sont obligatoires.";
     } else {
+        // Connexion par email ou par numero de telephone (accepte 077..., +212..., 00212...)
         $user = Utilisateur::selectUtilisateurByEmail('utilisateurs', $conn, $emailValue);
+        if ($user == null) {
+            $telNorm = Utilisateur::normaliserTelephone($emailValue);
+            if ($telNorm !== '') {
+                $user = Utilisateur::selectUtilisateurByTelephone('utilisateurs', $conn, $telNorm);
+            }
+        }
 
         if ($user == null) {
-            $errorMesage = "Email ou mot de passe incorrect.";
+            $errorMesage = "Identifiant ou mot de passe incorrect.";
         } else if (intval($user['actif']) != 1) {
-            $errorMesage = "Compte désactivé. Contactez l'administrateur.";
+            $errorMesage = "Compte desactive. Contactez l'administrateur.";
         } else if (intval($user['tentatives']) >= 5) {
-            $errorMesage = "Compte bloqué après 5 tentatives.";
+            $errorMesage = "Compte bloque apres 5 tentatives.";
         } else if (!password_verify($passwordValue, $user['mot_de_passe'])) {
             // Mauvais mot de passe : on augmente les tentatives
             $tentatives = intval($user['tentatives']) + 1;

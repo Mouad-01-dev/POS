@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // models/admin/Sauvegarde.php
 
 class Sauvegarde {

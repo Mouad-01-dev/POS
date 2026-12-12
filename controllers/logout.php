@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // controllers/logout.php
 session_start();
 session_unset();

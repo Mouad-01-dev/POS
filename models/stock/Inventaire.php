@@ -44,7 +44,7 @@ class Inventaire {
 
         if ($ok1 && $ok2 && $ok3) {
             mysqli_commit($conn);
-            self::$successMsg = "Inventaire enregistr?. ?cart : $ecart";
+            self::$successMsg = "Inventaire enregistré. ?cart : $ecart";
             return true;
         } else {
             mysqli_rollback($conn);

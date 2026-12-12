@@ -1,50 +1,74 @@
 <?php include('../../includes/header_admin.php'); ?>
 
-<div class="mb-6">
-    <h1 class="text-2xl font-bold" style="color:#0F172A;">Param?tres du magasin</h1>
-    <p class="text-sm text-gray-500">Informations g?n?rales utilis?es sur les tickets et l'interface</p>
+<div class="page-entete">
+    <div>
+        <p class="eyebrow">Registre / Réglages</p>
+        <h2 class="page-titre">Paramètres du magasin</h2>
+        <p class="page-sous">Informations générales utilisées sur les tickets et l'interface.</p>
+    </div>
+    <div class="page-actions">
+        <span class="tampon tampon--sm tampon--pointille">Configuration</span>
+    </div>
 </div>
 
 <?php if (!empty($errorMesage)) { ?>
-    <div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#dc2626;"><?php echo htmlspecialchars($errorMesage); ?></div>
+    <div class="auth-alert error" role="alert"><?php echo htmlspecialchars($errorMesage); ?></div>
 <?php } ?>
 <?php if (!empty($successMesage)) { ?>
-    <div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#16a34a;"><?php echo htmlspecialchars($successMesage); ?></div>
+    <div class="auth-alert success" role="status"><?php echo htmlspecialchars($successMesage); ?></div>
 <?php } ?>
 
-<div class="bg-white rounded shadow p-6 max-w-2xl">
-    <form method="post" action="" enctype="multipart/form-data">
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">Nom du magasin</label>
-            <input type="text" name="nom_magasin" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($nomValue); ?>" required>
+<section class="panel form-large">
+    <header class="panel-entete">
+        <div>
+            <h3 class="panel-titre">Identité du point de vente</h3>
+            <p class="panel-sous">Affichée sur les tickets et dans l'application</p>
         </div>
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">Adresse</label>
-            <input type="text" name="adresse" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($adresseValue); ?>">
-        </div>
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">T?l?phone</label>
-            <input type="text" name="telephone" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($telephoneValue); ?>">
-        </div>
-        <div class="mb-4 grid grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Taux TVA (%)</label>
-                <input type="number" step="0.01" name="taux_tva" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($tvaValue); ?>">
+        <span class="etat etat--pointille">Boutique</span>
+    </header>
+
+    <div class="panel-corps">
+        <form method="post" action="" enctype="multipart/form-data">
+            <div class="form-grid form-grid--2">
+                <div class="champ-groupe">
+                    <label class="champ-label" for="nom_magasin">Nom du magasin</label>
+                    <input type="text" id="nom_magasin" name="nom_magasin" class="champ" value="<?php echo htmlspecialchars($nomValue); ?>" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label class="champ-label" for="telephone">Téléphone</label>
+                    <input type="text" id="telephone" name="telephone" class="champ" value="<?php echo htmlspecialchars($telephoneValue); ?>">
+                </div>
+
+                <div class="champ-groupe">
+                    <label class="champ-label" for="adresse">Adresse</label>
+                    <input type="text" id="adresse" name="adresse" class="champ" value="<?php echo htmlspecialchars($adresseValue); ?>">
+                </div>
+
+                <div class="champ-groupe">
+                    <label class="champ-label" for="devise">Devise</label>
+                    <input type="text" id="devise" name="devise" class="champ" value="<?php echo htmlspecialchars($deviseValue); ?>">
+                </div>
+
+                <div class="champ-groupe">
+                    <label class="champ-label" for="taux_tva">Taux TVA (%)</label>
+                    <input type="number" step="0.01" id="taux_tva" name="taux_tva" class="champ champ--mono" value="<?php echo htmlspecialchars($tvaValue); ?>">
+                </div>
+
+                <div class="champ-groupe">
+                    <label class="champ-label" for="logo">Logo</label>
+                    <input type="file" id="logo" name="logo" class="champ">
+                    <?php if (!empty($logoValue)) { ?>
+                        <p class="champ-note">Logo actuel : <?php echo htmlspecialchars($logoValue); ?></p>
+                    <?php } ?>
+                </div>
             </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Devise</label>
-                <input type="text" name="devise" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($deviseValue); ?>">
+
+            <div class="form-actions">
+                <button type="submit" name="submit" value="Enregistrer" class="bouton bouton--primaire">Enregistrer</button>
             </div>
-        </div>
-        <div class="mb-6">
-            <label class="block text-sm font-medium mb-1">Logo</label>
-            <?php if (!empty($logoValue)) { ?>
-                <p class="text-xs text-gray-500 mb-2">Logo actuel : <?php echo htmlspecialchars($logoValue); ?></p>
-            <?php } ?>
-            <input type="file" name="logo" class="w-full border border-gray-300 rounded px-3 py-2">
-        </div>
-        <button type="submit" name="submit" value="Enregistrer" class="text-white px-4 py-2 rounded" style="background-color:#2563EB;">Enregistrer</button>
-    </form>
-</div>
+        </form>
+    </div>
+</section>
 
 <?php include('../../includes/footer_admin.php'); ?>

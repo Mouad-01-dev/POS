@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // database.php
 // Script de création de la base et des tables (style TP)
 // Ouvrir ce fichier une seule fois dans le navigateur : http://localhost/sellio/database.php
@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
+    telephone VARCHAR(30) NULL UNIQUE,
     mot_de_passe VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL,
     actif INT(1) NOT NULL DEFAULT 1,
@@ -26,6 +27,12 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
 $connection->createTable($query);
+
+// Migration douce si la table existait deja sans telephone
+$colCheck = mysqli_query($conn, "SHOW COLUMNS FROM utilisateurs LIKE 'telephone'");
+if ($colCheck && mysqli_num_rows($colCheck) == 0) {
+    mysqli_query($conn, "ALTER TABLE utilisateurs ADD COLUMN telephone VARCHAR(30) NULL UNIQUE AFTER email");
+}
 
 $query = "
 CREATE TABLE IF NOT EXISTS categories (

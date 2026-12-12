@@ -17,7 +17,7 @@ $connObj = new Connection();
 $connObj->selectDatabase('sellio_db');
 $conn = $connObj->conn;
 
-// R?cup?rer l'utilisateur ? modifier
+// Récupérer l'utilisateur ? modifier
 if (isset($_GET['idUpdated'])) {
     $id = intval($_GET['idUpdated']);
     $user = Utilisateur::selectUtilisateurById('utilisateurs', $conn, $id);
@@ -47,13 +47,13 @@ if (isset($_POST["submit"])) {
         $successMesage = Utilisateur::$successMsg;
         $errorMesage = Utilisateur::$errorMsg;
 
-        // R?initialiser le mot de passe si demand?
+        // Réinitialiser le mot de passe si demand?
         if (!empty($_POST['password'])) {
             Utilisateur::updatePassword('utilisateurs', $conn, $id, $_POST['password']);
-            $successMesage = "Utilisateur modifi? (mot de passe r?initialis?).";
+            $successMesage = "Utilisateur modifié (mot de passe réinitialisé).";
         }
 
-        ajouterJournal($conn, 'Modification utilisateur', 'Utilisateur ID ' . $id . ' modifi?');
+        ajouterJournal($conn, 'Modification utilisateur', 'Utilisateur ID ' . $id . ' modifié');
     }
 }
 

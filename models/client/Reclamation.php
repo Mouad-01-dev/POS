@@ -6,7 +6,7 @@ class Reclamation {
         $sujet = mysqli_real_escape_string($conn, $sujet);
         $message = mysqli_real_escape_string($conn, $message);
         $sql = "INSERT INTO reclamations (client_id, sujet, message, statut, date_reclamation) VALUES ($clientId, '$sujet', '$message', 'en_attente', NOW())";
-        if (mysqli_query($conn, $sql)) { self::$successMsg = "R?clamation envoy?e."; return true; }
+        if (mysqli_query($conn, $sql)) { self::$successMsg = "Réclamation envoyée."; return true; }
         self::$errorMsg = "Erreur : " . mysqli_error($conn); return false;
     }
     public static function selectByClient($conn, $clientId) {

@@ -6,12 +6,12 @@ class Retour {
     public static function enregistrerRetour($conn, $venteId, $motif) {
         $venteId = intval($venteId);
         $motif = mysqli_real_escape_string($conn, $motif);
-        // v?rifier vente existe
+        // vérifier vente existe
         $resV = mysqli_query($conn, "SELECT id FROM ventes WHERE id=$venteId");
         if (!$resV || mysqli_num_rows($resV) == 0) { self::$errorMsg = "Vente introuvable."; return false; }
-        // v?rifier pas d?j? retourn?e
+        // vérifier pas déjà retournée
         $resR = mysqli_query($conn, "SELECT id FROM retours WHERE vente_id=$venteId");
-        if ($resR && mysqli_num_rows($resR) > 0) { self::$errorMsg = "Cette vente a d?j? ?t? retourn?e."; return false; }
+        if ($resR && mysqli_num_rows($resR) > 0) { self::$errorMsg = "Cette vente a déjà ?t? retournée."; return false; }
 
         mysqli_begin_transaction($conn);
         $ok1 = mysqli_query($conn, "INSERT INTO retours (vente_id, motif, date_retour) VALUES ($venteId, '$motif', NOW())");
@@ -28,7 +28,7 @@ class Retour {
                 if (!$ok2 || !$ok3) { $okAll = false; break; }
             }
         }
-        if ($ok1 && $okAll) { mysqli_commit($conn); self::$successMsg = "Retour enregistr? et stock remis ? jour."; return true; }
+        if ($ok1 && $okAll) { mysqli_commit($conn); self::$successMsg = "Retour enregistré et stock remis à jour."; return true; }
         mysqli_rollback($conn); self::$errorMsg = "Erreur lors du retour."; return false;
     }
 

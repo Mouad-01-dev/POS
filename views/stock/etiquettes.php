@@ -1,32 +1,66 @@
 <?php include('../../includes/header_stock.php'); ?>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap" rel="stylesheet">
-<div class="flex justify-between items-center mb-6">
-  <div><h1 class="text-2xl font-bold" style="color:#0F172A;">?tiquettes produits</h1><p class="text-sm text-gray-500">Impression d'?tiquettes avec code-barres</p></div>
-  <button onclick="window.print()" class="text-white px-4 py-2 rounded text-sm" style="background-color:#2563EB;">Imprimer</button>
+
+<div class="page-entete">
+    <div>
+        <p class="eyebrow">L'étagère / Étiquettes</p>
+        <h2 class="page-titre">Étiquettes produits</h2>
+        <p class="page-sous">Prix et code-barres à coller sur les rayons.</p>
+    </div>
+    <div class="page-actions no-print">
+        <span class="tampon tampon--sm tampon--pointille"><?php echo count($produits); ?> étiquette<?php echo count($produits) > 1 ? 's' : ''; ?></span>
+        <button type="button" onclick="window.print()" class="bouton bouton--sm bouton--primaire">Imprimer</button>
+    </div>
 </div>
 
-<div class="bg-white rounded shadow p-4 mb-4">
-  <p class="text-sm text-gray-500 mb-2">S?lectionnez les produits ? imprimer (ou imprimez tout).</p>
-  <input type="text" id="searchTable" placeholder="Rechercher..." class="w-full md:w-1/3 border border-gray-300 rounded px-3 py-2 text-sm">
-</div>
+<section class="panel no-print">
+    <div class="panel-corps">
+        <div class="champ-groupe" style="max-width:420px;">
+            <label class="champ-label" for="searchTable">Rechercher un produit</label>
+            <input type="search" id="searchTable" class="champ" placeholder="Nom ou code-barres…" aria-label="Rechercher un produit à imprimer">
+        </div>
+        <p class="champ-note">Le filtre agit sur les étiquettes affichées ; l'impression reprend la sélection visible.</p>
+    </div>
+</section>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="zoneEtiquettes">
-  <?php foreach ($produits as $p) { ?>
-  <div class="etiquette bg-white border rounded p-4 text-center">
-    <div class="font-semibold text-sm" style="color:#0F172A;"><?php echo htmlspecialchars($p['nom']); ?></div>
-    <div class="text-lg font-bold" style="color:#2563EB;"><?php echo number_format($p['prix_vente'],2,',',' '); ?> DH</div>
-    <div style="font-family: 'Libre Barcode 39', cursive; font-size:42px; line-height:1; margin:10px 0;">*<?php echo htmlspecialchars($p['code_barres']); ?>*</div>
-    <div class="text-xs text-gray-500"><?php echo htmlspecialchars($p['code_barres']); ?></div>
-  </div>
-  <?php } ?>
-</div>
+<?php if (count($produits) == 0) { ?>
+    <div class="panel">
+        <div class="empty-state">
+            <?php echo sellio_icon('tag'); ?>
+            <div>Aucun produit à étiqueter.</div>
+        </div>
+    </div>
+<?php } else { ?>
+    <div class="etiquettes etiquettes-print" id="zoneEtiquettes">
+        <?php foreach ($produits as $p) { ?>
+            <article class="etiquette etiquette-rayon">
+                <div class="etiquette__haut">
+                    <span class="etiquette__nom"><?php echo htmlspecialchars($p['nom']); ?></span>
+                </div>
+                <span class="etiquette__prix"><?php echo number_format($p['prix_vente'], 2, ',', ' '); ?> <small>DH</small></span>
+                <div aria-hidden="true" style="font-family:'Libre Barcode 39', cursive; font-size:38px; line-height:1; margin:6px 0;">*<?php echo htmlspecialchars($p['code_barres']); ?>*</div>
+                <span class="etiquette__meta">
+                    <span class="mono"><?php echo htmlspecialchars($p['code_barres']); ?></span>
+                    <span>SELLIO</span>
+                </span>
+            </article>
+        <?php } ?>
+    </div>
+<?php } ?>
 
-<style>
-@media print {
-  aside, header, footer, #searchTable, button, .no-print { display:none !important; }
-  main { padding:0 !important; }
-  body { background:white !important; }
-  .etiquette { break-inside: avoid; border:1px solid #ccc; }
-}
-</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var search = document.getElementById('searchTable');
+    var zone = document.getElementById('zoneEtiquettes');
+    if (!search || !zone) { return; }
+
+    search.addEventListener('input', function () {
+        var valeur = search.value.toLowerCase().trim();
+        zone.querySelectorAll('.etiquette-rayon').forEach(function (carte) {
+            carte.style.display = (!valeur || carte.textContent.toLowerCase().indexOf(valeur) > -1) ? '' : 'none';
+        });
+    });
+});
+</script>
+
 <?php include('../../includes/footer_stock.php'); ?>

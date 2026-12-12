@@ -16,7 +16,7 @@ $topProduits = Statistique::topProduits($conn, 10);
 $ventes7 = Statistique::ventes7Jours($conn);
 $ventesParCaissier = Statistique::ventesParCaissier($conn);
 
-// Donn?es graphique
+// Données graphique
 $jours = array();
 $totaux = array();
 for ($i = 6; $i >= 0; $i--) {

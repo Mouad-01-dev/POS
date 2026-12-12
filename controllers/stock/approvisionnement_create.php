@@ -21,7 +21,7 @@ if (isset($_POST["submit"])) {
     if (empty($produitIdValue) || empty($fournisseurIdValue) || empty($quantiteValue) || $prixAchatValue === "") {
         $errorMesage = "All fields must be filled out!";
     } else if (intval($quantiteValue) <= 0) {
-        $errorMesage = "La quantit? doit ?tre sup?rieure ? 0.";
+        $errorMesage = "La quantité doit ?tre supérieure ? 0.";
     } else {
         $app = new Approvisionnement($produitIdValue, $fournisseurIdValue, $_SESSION['user_id'], $quantiteValue, $prixAchatValue);
         $app->insertApprovisionnement($conn);

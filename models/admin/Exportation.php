@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // models/admin/Exportation.php
 
 class Exportation {

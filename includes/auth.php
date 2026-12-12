@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // includes/auth.php
 // Démarre la session et vérifie le rôle autorisé
 

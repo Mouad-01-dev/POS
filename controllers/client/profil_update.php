@@ -19,10 +19,10 @@ if (isset($_POST['submit'])) {
     if (empty($nomValue) || empty($emailValue)) { $errorMesage = "All fields must be filled out!"; }
     else if (!filter_var($emailValue, FILTER_VALIDATE_EMAIL)) { $errorMesage = "Email invalide."; }
     else {
-        // v?rifier email unique
+        // vérifier email unique
         $existe = Utilisateur::selectUtilisateurByEmail('utilisateurs', $conn, $emailValue);
         if ($existe && intval($existe['id']) != intval($_SESSION['user_id'])) {
-            $errorMesage = "Cet email est d?j? utilis?.";
+            $errorMesage = "Cet email est déjà utilis?.";
         } else {
             $id = intval($_SESSION['user_id']);
             $nom = mysqli_real_escape_string($conn, $nomValue);
@@ -36,9 +36,9 @@ if (isset($_POST['submit'])) {
             if (mysqli_query($conn, $sql)) {
                 $_SESSION['user_nom'] = $nomValue;
                 $_SESSION['user_email'] = $emailValue;
-                $successMesage = "Profil mis ? jour.";
+                $successMesage = "Profil mis à jour.";
             } else {
-                $errorMesage = "Erreur lors de la mise ? jour.";
+                $errorMesage = "Erreur lors de la mise à jour.";
             }
         }
     }

@@ -1,22 +1,69 @@
 <?php include('../../includes/header_stock.php'); ?>
-<div class="flex justify-between items-center mb-6">
-  <div><h1 class="text-2xl font-bold" style="color:#0F172A;">Inventaire</h1><p class="text-sm text-gray-500">Comparaison stock th?orique / stock r?el</p></div>
-  <a href="../../controllers/stock/inventaire_create.php" class="text-white px-4 py-2 rounded text-sm" style="background-color:#2563EB;">+ Nouvel inventaire</a>
+
+<div class="page-entete">
+    <div>
+        <p class="eyebrow">L'étagère / Inventaire</p>
+        <h2 class="page-titre">Inventaire</h2>
+        <p class="page-sous">Comparaison entre stock théorique et stock réel compté.</p>
+    </div>
+    <div class="page-actions">
+        <span class="tampon tampon--sm tampon--pointille"><?php echo count($inventaires); ?> contrôle<?php echo count($inventaires) > 1 ? 's' : ''; ?></span>
+        <a href="../../controllers/stock/inventaire_create.php" class="bouton bouton--sm bouton--primaire">+ Nouvel inventaire</a>
+    </div>
 </div>
-<div class="bg-white rounded shadow p-4 overflow-x-auto">
-<table class="w-full text-sm table-simple">
-<thead><tr class="text-left text-gray-500"><th>Date</th><th>Produit</th><th>Code-barres</th><th>Stock th?orique</th><th>Stock r?el</th><th>?cart</th><th>Gestionnaire</th></tr></thead>
-<tbody>
-<?php foreach ($inventaires as $i) { $ecart = intval($i['ecart']); ?>
-<tr>
-  <td class="py-2"><?php echo htmlspecialchars($i['date_inventaire']); ?></td>
-  <td><?php echo htmlspecialchars($i['produit_nom']); ?></td>
-  <td><?php echo htmlspecialchars($i['code_barres']); ?></td>
-  <td><?php echo intval($i['stock_theorique']); ?></td>
-  <td><?php echo intval($i['stock_reel']); ?></td>
-  <td class="<?php echo ($ecart == 0) ? 'text-green-600' : 'text-red-600'; ?> font-semibold"><?php echo ($ecart > 0 ? '+' : '') . $ecart; ?></td>
-  <td><?php echo htmlspecialchars($i['gestionnaire_nom']); ?></td>
-</tr>
-<?php } ?>
-</tbody></table></div>
+
+<section class="panel">
+    <header class="panel-entete">
+        <div>
+            <h3 class="panel-titre">Registre des comptages</h3>
+            <p class="panel-sous">Théorique, réel et écart constaté</p>
+        </div>
+        <span class="etat etat--pointille">Contrôle</span>
+    </header>
+
+    <div class="panel-corps panel-corps--sec">
+        <div class="registre-wrap">
+            <table class="registre">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Produit</th>
+                        <th>Code-barres</th>
+                        <th style="text-align:right;">Théorique</th>
+                        <th style="text-align:right;">Réel</th>
+                        <th style="text-align:right;">Écart</th>
+                        <th>Gestionnaire</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (count($inventaires) == 0) { ?>
+                        <tr><td colspan="7"><div class="empty-state">Aucun inventaire enregistré.</div></td></tr>
+                    <?php } ?>
+                    <?php foreach ($inventaires as $i) {
+                        $ecart = intval($i['ecart']);
+                    ?>
+                        <tr>
+                            <td class="mono"><?php echo htmlspecialchars($i['date_inventaire']); ?></td>
+                            <td><strong><?php echo htmlspecialchars($i['produit_nom']); ?></strong></td>
+                            <td class="mono"><?php echo htmlspecialchars($i['code_barres']); ?></td>
+                            <td class="prix"><?php echo intval($i['stock_theorique']); ?></td>
+                            <td class="prix"><?php echo intval($i['stock_reel']); ?></td>
+                            <td class="prix">
+                                <?php if ($ecart === 0) { ?>
+                                    <span class="etat etat--pointille">Conforme</span>
+                                <?php } else { ?>
+                                    <span class="tampon tampon--sm tampon--pointille"><?php echo ($ecart > 0 ? '+' : '') . $ecart; ?></span>
+                                <?php } ?>
+                            </td>
+                            <td class="muted"><?php echo htmlspecialchars($i['gestionnaire_nom']); ?></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="panel-pied">Registre consulté à <span data-clock>--:--:--</span></footer>
+</section>
+
 <?php include('../../includes/footer_stock.php'); ?>

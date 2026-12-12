@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // models/admin/Parametre.php
 
 class Parametre {

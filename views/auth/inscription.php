@@ -1,68 +1,114 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sellio - Inscription</title>
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <script>
-        tailwind.config = { theme: { extend: { colors: { primary: '#2563EB', dark: '#0F172A', light: '#F1F5F9' } } } }
-    </script>
+    <title>Sellio - Inscription client</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/ui.js" defer></script>
 </head>
-<body class="min-h-screen flex items-center justify-center" style="background-color:#F1F5F9;">
-    <div class="w-full max-w-md p-6">
-        <div class="bg-white rounded-lg shadow-md p-8">
-            <div class="text-center mb-6">
-                <h1 class="text-2xl font-bold" style="color:#0F172A;">Créer un compte client</h1>
-                <p class="text-gray-500 text-sm">Sellio - Carte fidélité offerte</p>
-            </div>
+<body class="auth-body">
+<a class="skip-link" href="#formulaire">Aller au formulaire</a>
 
-            <?php if (!empty($errorMesage)) { ?>
-                <div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#dc2626;">
-                    <?php echo htmlspecialchars($errorMesage); ?>
-                </div>
-            <?php } ?>
-
-            <?php if (!empty($successMesage)) { ?>
-                <div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#16a34a;">
-                    <?php echo htmlspecialchars($successMesage); ?>
-                </div>
-            <?php } ?>
-
-            <form method="post" action="inscription.php">
-                <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1" style="color:#0F172A;">Nom complet</label>
-                    <input type="text" name="nom" required value="<?php echo htmlspecialchars($nomValue); ?>"
-                           class="w-full border border-gray-300 rounded px-3 py-2">
-                </div>
-
-                <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1" style="color:#0F172A;">Email</label>
-                    <input type="email" name="email" required value="<?php echo htmlspecialchars($emailValue); ?>"
-                           class="w-full border border-gray-300 rounded px-3 py-2">
-                </div>
-
-                <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1" style="color:#0F172A;">Mot de passe</label>
-                    <input type="password" name="password" required class="w-full border border-gray-300 rounded px-3 py-2">
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-sm font-medium mb-1" style="color:#0F172A;">Confirmer le mot de passe</label>
-                    <input type="password" name="confirm_password" required class="w-full border border-gray-300 rounded px-3 py-2">
-                </div>
-
-                <button type="submit" name="submit" value="Inscription"
-                        class="w-full text-white font-medium py-2 px-4 rounded" style="background-color:#2563EB;">
-                    S'inscrire
-                </button>
-            </form>
-
-            <p class="mt-4 text-xs text-gray-500 text-center">
-                Déjà un compte ? <a href="../index.php" style="color:#2563EB;">Se connecter</a>
-            </p>
+<div class="auth">
+    <aside class="auth-side" aria-label="Informations du club">
+        <div class="auth-marque">
+            <span class="logo-chip">
+                <img class="logo-img" src="../images/Sellio%20-%20Copy%20-%20Copy.png" alt="Sellio">
+            </span>
+            <span class="eyebrow">Carte a tampons - Casablanca</span>
         </div>
-    </div>
+
+        <div class="auth-milieu">
+            <p class="eyebrow" style="color: var(--paper-45);">
+                <span class="point-live"></span> Inscriptions ouvertes
+            </p>
+            <h1 class="auth-display">CLUB<br><span>SELLIO</span></h1>
+            <p class="auth-resume">Creez votre compte client avec votre numero. Un SMS de confirmation vous sera envoye.</p>
+
+            <div class="auth-fiche">
+                <div class="auth-fiche-ligne"><span>Inscription</span><span>Numero + nom</span></div>
+                <div class="auth-fiche-ligne"><span>Confirmation</span><span>Par SMS</span></div>
+                <div class="auth-fiche-ligne"><span>Avantage</span><span>Carte offerte</span></div>
+                <div class="auth-fiche-ligne"><span>Statut</span><span class="tampon tampon--papier tampon--pointille">Nouveau</span></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="barcode" aria-hidden="true"></div>
+            <div class="auth-side-pied">
+                <span>Sellio POS - v2.4</span>
+                <span>Donnees confidentielles</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="auth-main">
+        <div class="auth-carte">
+            <div class="ticket auth-ticket">
+                <div class="ticket-entete">
+                    <div>
+                        <p class="eyebrow">Nouveau membre</p>
+                        <h2>Creer un compte client</h2>
+                    </div>
+                    <span class="tampon tampon--sm">Client</span>
+                </div>
+
+                <?php if (!empty($errorMesage)) { ?>
+                    <div class="auth-alert error" role="alert"><?php echo htmlspecialchars($errorMesage); ?></div>
+                <?php } ?>
+
+                <?php if (!empty($successMesage)) { ?>
+                    <div class="auth-alert success" role="status"><?php echo htmlspecialchars($successMesage); ?></div>
+                <?php } ?>
+
+                <form class="auth-form" id="formulaire" action="inscription.php" method="post">
+                    <div class="champ-groupe">
+                        <label class="champ-label" for="nom">Nom complet</label>
+                        <input class="champ" type="text" id="nom" name="nom" required
+                               value="<?php echo htmlspecialchars($nomValue); ?>"
+                               placeholder="Prenom et nom" autocomplete="name">
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label class="champ-label" for="telephone">Numero de telephone</label>
+                        <input class="champ" type="tel" id="telephone" name="telephone" required
+                               value="<?php echo htmlspecialchars($telephoneValue); ?>"
+                               placeholder="Ex: 06 12 34 56 78" autocomplete="tel">
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label class="champ-label" for="password">Mot de passe</label>
+                        <input class="champ" type="password" id="password" name="password" required
+                               placeholder="Choisissez un mot de passe" autocomplete="new-password">
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label class="champ-label" for="confirm_password">Confirmer le mot de passe</label>
+                        <input class="champ" type="password" id="confirm_password" name="confirm_password" required
+                               placeholder="Retapez le mot de passe" autocomplete="new-password">
+                    </div>
+                    <br>
+                    <button class="bouton bouton--primaire bouton--bloc bouton--lg" type="submit" name="submit" value="Inscription">
+                        Creer mon compte <span class="bouton__fleche" aria-hidden="true">-></span>
+                    </button>
+                </form>
+
+                <div class="auth-pied">
+                    <span>Deja un compte ?</span>
+                    <a href="../index.php">Se connecter</a>
+                </div>
+
+                <div class="auth-code">
+                    <div class="barcode barcode--fin" aria-hidden="true"></div>
+                    <p class="tiny mono muted" style="letter-spacing:.08em;">SELLIO - CARTE A TAMPONS - <?php echo date('Y'); ?></p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
 </body>
 </html>

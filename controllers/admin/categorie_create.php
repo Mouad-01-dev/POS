@@ -25,7 +25,7 @@ if (isset($_POST["submit"])) {
         $successMesage = Categorie::$successMsg;
         $errorMesage = Categorie::$errorMsg;
         if ($successMesage != "") {
-            ajouterJournal($conn, 'Ajout cat?gorie', 'Cat?gorie : ' . $nomValue);
+            ajouterJournal($conn, 'Ajout catégorie', 'Catégorie : ' . $nomValue);
             $nomValue = "";
             $descriptionValue = "";
         }

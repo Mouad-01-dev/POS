@@ -20,12 +20,12 @@ $connObj = new Connection();
 $connObj->selectDatabase('sellio_db');
 $conn = $connObj->conn;
 
-// Charger les cat?gories
+// Charger les catégories
 $categories = array();
 $resCat = mysqli_query($conn, "SELECT * FROM categories ORDER BY nom");
 if ($resCat) { while ($c = mysqli_fetch_assoc($resCat)) { $categories[] = $c; } }
 
-// G?n?rer un code-barres par d?faut
+// Générer un code-barres par défaut
 if (empty($codeBarresValue)) {
     $codeBarresValue = Produit::genererCodeBarres($conn);
 }
@@ -66,7 +66,7 @@ if (isset($_POST["submit"])) {
             $successMesage = Produit::$successMsg;
             $errorMesage = Produit::$errorMsg;
 
-            // Si stock initial > 0, cr?er un mouvement d'entr?e
+            // Si stock initial > 0, créer un mouvement d'entrée
             if ($newId > 0 && intval($stockValue) > 0) {
                 $pid = intval($newId);
                 $qte = intval($stockValue);

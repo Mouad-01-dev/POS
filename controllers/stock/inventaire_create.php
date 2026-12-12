@@ -11,7 +11,7 @@ $connObj = new Connection(); $connObj->selectDatabase('sellio_db'); $conn = $con
 
 $produits = array(); $r = mysqli_query($conn, "SELECT id, nom, code_barres, stock FROM produits ORDER BY nom"); if($r){ while($row=mysqli_fetch_assoc($r)){ $produits[]=$row; } }
 
-// Si scan / s?lection produit (GET)
+// Si scan / sélection produit (GET)
 if (isset($_GET['produit_id'])) {
     $produitIdValue = intval($_GET['produit_id']);
     foreach ($produits as $p) { if (intval($p['id']) == $produitIdValue) { $stockTheoriqueAffiche = $p['stock']; } }
@@ -24,7 +24,7 @@ if (isset($_POST["submit"])) {
     if (empty($produitIdValue) || $stockReelValue === "") {
         $errorMesage = "All fields must be filled out!";
     } else {
-        // R?cup?rer stock th?orique actuel
+        // Récupérer stock théorique actuel
         $pid = intval($produitIdValue);
         $resP = mysqli_query($conn, "SELECT stock FROM produits WHERE id=$pid");
         $pRow = mysqli_fetch_assoc($resP);
@@ -35,7 +35,7 @@ if (isset($_POST["submit"])) {
             $successMesage = Inventaire::$successMsg;
             $errorMesage = Inventaire::$errorMsg;
             if ($successMesage != "") {
-                ajouterJournal($conn, 'Inventaire', 'Produit ID ' . $pid . ' stock r?el=' . intval($stockReelValue));
+                ajouterJournal($conn, 'Inventaire', 'Produit ID ' . $pid . ' stock réel=' . intval($stockReelValue));
                 $stockReelValue = "";
             }
         } else {

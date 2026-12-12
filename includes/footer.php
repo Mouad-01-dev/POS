@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // includes/footer.php
 ?>
             </div> <!-- fin contenu -->

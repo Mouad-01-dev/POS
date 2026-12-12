@@ -11,7 +11,7 @@ $connObj = new Connection();
 $connObj->selectDatabase('sellio_db');
 $conn = $connObj->conn;
 
-// Charger les param?tres
+// Charger les paramètres
 $param = Parametre::selectParametre('parametres', $conn);
 $id = $param ? $param['id'] : 1;
 $nomValue = $param ? $param['nom_magasin'] : '';
@@ -52,7 +52,7 @@ if (isset($_POST["submit"])) {
             $p = new Parametre($nomValue, $adresseValue, $telephoneValue, $tvaValue, $deviseValue, $logoValue);
             Parametre::updateParametre($p, 'parametres', $conn, $id);
             $successMesage = Parametre::$successMsg;
-            ajouterJournal($conn, 'Mise ? jour param?tres', 'Param?tres du magasin modifi?s');
+            ajouterJournal($conn, 'Mise à jour paramètres', 'Paramètres du magasin modifiés');
         }
     }
 }

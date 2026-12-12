@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // controllers/admin/dashboard.php
 $roleAutorise = 'admin';
 include('../../includes/auth.php');

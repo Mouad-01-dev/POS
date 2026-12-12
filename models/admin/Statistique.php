@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // models/admin/Statistique.php
 // Méthodes statiques pour le tableau de bord et les statistiques
 

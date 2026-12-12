@@ -79,7 +79,7 @@ if (isset($_POST["submit"])) {
             Produit::updateProduit($produit, 'produits', $conn, $id);
             $successMesage = Produit::$successMsg;
             $errorMesage = Produit::$errorMsg;
-            ajouterJournal($conn, 'Modification produit', 'Produit ID ' . $id . ' modifi?');
+            ajouterJournal($conn, 'Modification produit', 'Produit ID ' . $id . ' modifié');
         }
     }
 }

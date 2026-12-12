@@ -36,7 +36,7 @@ if (isset($_POST["submit"])) {
         $successMesage = Categorie::$successMsg;
         $errorMesage = Categorie::$errorMsg;
         if ($successMesage != "") {
-            ajouterJournal($conn, 'Modification cat?gorie', 'Cat?gorie ID ' . $id . ' modifi?e');
+            ajouterJournal($conn, 'Modification catégorie', 'Catégorie ID ' . $id . ' modifiée');
         }
     }
 }

@@ -12,7 +12,7 @@ if (isset($_GET['idDeleted'])) {
     $id = intval($_GET['idDeleted']);
     Categorie::deleteCategorie('categories', $conn, $id);
     if (Categorie::$successMsg != "") {
-        ajouterJournal($conn, 'Suppression cat?gorie', 'Cat?gorie ID ' . $id . ' supprim?e');
+        ajouterJournal($conn, 'Suppression catégorie', 'Catégorie ID ' . $id . ' supprimée');
         header("Location: categorie_read.php");
         exit;
     } else {

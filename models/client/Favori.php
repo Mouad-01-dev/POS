@@ -4,8 +4,8 @@ class Favori {
     public static function ajouter($conn, $clientId, $produitId) {
         $clientId = intval($clientId); $produitId = intval($produitId);
         $check = mysqli_query($conn, "SELECT id FROM favoris WHERE client_id=$clientId AND produit_id=$produitId");
-        if ($check && mysqli_num_rows($check) > 0) { self::$errorMsg = "D?j? en favoris."; return false; }
-        $ok = mysqli_query($conn, "INSERT INTO favoris (client_id, produit_id, date_ajout) VALUES ($clientId, $produitId, NOW())");
+        if ($check && mysqli_num_rows($check) > 0) { self::$errorMsg = "Déjà en favoris."; return false; }
+        $ok = mysqli_query($conn, "INSERT INTO favoris (client_id, produit_id) VALUES ($clientId, $produitId)");
         if ($ok) { self::$successMsg = "Ajout? aux favoris."; return true; }
         self::$errorMsg = "Erreur."; return false;
     }
@@ -19,7 +19,7 @@ class Favori {
         $clientId = intval($clientId);
         $sql = "SELECT f.*, p.nom, p.prix_vente, p.image, p.code_barres, p.stock, c.nom as categorie_nom
                 FROM favoris f LEFT JOIN produits p ON f.produit_id=p.id LEFT JOIN categories c ON p.categorie_id=c.id
-                WHERE f.client_id=$clientId ORDER BY f.date_ajout DESC";
+                WHERE f.client_id=$clientId ORDER BY f.id DESC";
         $res = mysqli_query($conn, $sql); $data=array(); if($res){ while($row=mysqli_fetch_assoc($res)){ $data[]=$row; } } return $data;
     }
     public static function estFavori($conn, $clientId, $produitId) {

@@ -18,9 +18,9 @@ if (isset($_POST['submit'])) {
     $chemin = '../../assets/uploads/' . $nomFichier;
     file_put_contents($chemin, $sqlScript);
 
-    ajouterJournal($conn, 'Sauvegarde base', 'Sauvegarde SQL g?n?r?e : ' . $nomFichier);
+    ajouterJournal($conn, 'Sauvegarde base', 'Sauvegarde SQL générée : ' . $nomFichier);
 
-    // T?l?charger aussi le fichier
+    // Télécharger aussi le fichier
     header('Content-Type: application/sql');
     header('Content-Disposition: attachment; filename="' . $nomFichier . '"');
     echo $sqlScript;

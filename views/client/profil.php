@@ -1,22 +1,54 @@
 <?php include('../../includes/header_client.php'); ?>
-<div class="mb-6"><h1 class="text-2xl font-bold" style="color:#0F172A;">Mon profil</h1></div>
-<?php if (!empty($errorMesage)) { ?><div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#dc2626;"><?php echo htmlspecialchars($errorMesage); ?></div><?php } ?>
-<?php if (!empty($successMesage)) { ?><div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#16a34a;"><?php echo htmlspecialchars($successMesage); ?></div><?php } ?>
-<div class="bg-white rounded shadow p-6 max-w-xl">
-  <form method="post" action="">
-    <div class="mb-4">
-      <label class="block text-sm font-medium mb-1">Nom</label>
-      <input type="text" name="nom" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($nomValue); ?>" required>
+
+<div class="page-entete">
+    <div>
+        <p class="eyebrow">Espace client / Profil</p>
+        <h1 class="page-titre">Mon profil</h1>
+        <p class="page-sous">Vos coordonnées et votre accès au compte.</p>
     </div>
-    <div class="mb-4">
-      <label class="block text-sm font-medium mb-1">Email</label>
-      <input type="email" name="email" class="w-full border border-gray-300 rounded px-3 py-2" value="<?php echo htmlspecialchars($emailValue); ?>" required>
+    <div class="page-actions">
+        <span class="tampon tampon--sm tampon--pointille"><?php echo htmlspecialchars($_SESSION['user_nom']); ?></span>
     </div>
-    <div class="mb-6">
-      <label class="block text-sm font-medium mb-1">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
-      <input type="password" name="password" class="w-full border border-gray-300 rounded px-3 py-2">
-    </div>
-    <button type="submit" name="submit" value="Enregistrer" class="text-white px-4 py-2 rounded" style="background-color:#2563EB;">Enregistrer</button>
-  </form>
 </div>
+
+<?php if (!empty($errorMesage)) { ?>
+    <div class="auth-alert error" role="alert"><?php echo htmlspecialchars($errorMesage); ?></div>
+<?php } ?>
+<?php if (!empty($successMesage)) { ?>
+    <div class="auth-alert success" role="status"><?php echo htmlspecialchars($successMesage); ?></div>
+<?php } ?>
+
+<section class="panel form-etroit">
+    <header class="panel-entete">
+        <div>
+            <h2 class="panel-titre">Fiche client</h2>
+            <p class="panel-sous">Modifiez vos informations personnelles</p>
+        </div>
+        <span class="avatar" aria-hidden="true"><?php echo htmlspecialchars($sellioInitials); ?></span>
+    </header>
+
+    <div class="panel-corps">
+        <form method="post" action="">
+            <div class="champ-groupe">
+                <label class="champ-label" for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" class="champ" value="<?php echo htmlspecialchars($nomValue); ?>" required>
+            </div>
+
+            <div class="champ-groupe">
+                <label class="champ-label" for="email">Email</label>
+                <input type="email" id="email" name="email" class="champ" value="<?php echo htmlspecialchars($emailValue); ?>" required>
+            </div>
+
+            <div class="champ-groupe">
+                <label class="champ-label" for="password">Nouveau mot de passe · laisser vide pour ne pas changer</label>
+                <input type="password" id="password" name="password" class="champ" autocomplete="new-password">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" name="submit" value="Enregistrer" class="bouton bouton--primaire">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</section>
+
 <?php include('../../includes/footer_client.php'); ?>

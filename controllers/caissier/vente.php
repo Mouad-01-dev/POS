@@ -10,12 +10,12 @@ $connObj = new Connection(); $connObj->selectDatabase('sellio_db'); $conn = $con
 $caisseOuverte = Caisse::getCaisseOuverte($conn, $_SESSION['user_id']);
 $errorMesage = ""; $successMesage = "";
 
-// Clients pour fid?lit? (optionnel)
+// Clients pour fidélité (optionnel)
 $clients = array();
 $r = mysqli_query($conn, "SELECT id, nom, email FROM utilisateurs WHERE role='client' AND actif=1 ORDER BY nom");
 if ($r) { while($row=mysqli_fetch_assoc($r)) { $clients[] = $row; } }
 
-// Produits pour scan/recherche c?t? JS (pas de fetch)
+// Produits pour scan/recherche côté? JS (pas de fetch)
 $produits = array();
 $r2 = mysqli_query($conn, "SELECT id, nom, code_barres, prix_vente, stock FROM produits ORDER BY nom");
 if ($r2) { while($row=mysqli_fetch_assoc($r2)) { $produits[] = $row; } }

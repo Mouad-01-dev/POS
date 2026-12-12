@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // models/Utilisateur.php
 // Classe parente des 4 acteurs (style TP)
 
@@ -6,6 +6,7 @@ class Utilisateur {
     public $id;
     public $nom;
     public $email;
+    public $telephone;
     public $mot_de_passe;
     public $role;
     public $actif;
@@ -16,26 +17,28 @@ class Utilisateur {
     public static $errorMsg = "";
     public static $successMsg = "";
 
-    public function __construct($nom, $email, $mot_de_passe, $role, $actif = 1, $tentatives = 0) {
+    public function __construct($nom, $email, $mot_de_passe, $role, $actif = 1, $tentatives = 0, $telephone = null) {
         $this->nom = $nom;
         $this->email = $email;
         $this->mot_de_passe = $mot_de_passe;
         $this->role = $role;
         $this->actif = $actif;
         $this->tentatives = $tentatives;
+        $this->telephone = $telephone;
     }
 
     // Insérer un utilisateur
     public function insertUtilisateur($tableName, $conn) {
         $nom = mysqli_real_escape_string($conn, $this->nom);
         $email = mysqli_real_escape_string($conn, $this->email);
+        $telephone = $this->telephone !== null ? "'" . mysqli_real_escape_string($conn, $this->telephone) . "'" : "NULL";
         $motDePasse = password_hash($this->mot_de_passe, PASSWORD_DEFAULT);
         $role = mysqli_real_escape_string($conn, $this->role);
         $actif = intval($this->actif);
         $tentatives = intval($this->tentatives);
 
-        $sql = "INSERT INTO $tableName (nom, email, mot_de_passe, role, actif, tentatives, created_at)
-                VALUES ('$nom', '$email', '$motDePasse', '$role', $actif, $tentatives, NOW())";
+        $sql = "INSERT INTO $tableName (nom, email, telephone, mot_de_passe, role, actif, tentatives, created_at)
+                VALUES ('$nom', '$email', $telephone, '$motDePasse', '$role', $actif, $tentatives, NOW())";
 
         if (mysqli_query($conn, $sql)) {
             self::$successMsg = "Utilisateur créé avec succès.";
@@ -74,6 +77,39 @@ class Utilisateur {
     public static function selectUtilisateurByEmail($tableName, $conn, $email) {
         $email = mysqli_real_escape_string($conn, $email);
         $sql = "SELECT * FROM $tableName WHERE email='$email' LIMIT 1";
+        $result = mysqli_query($conn, $sql);
+        if ($result) {
+            return mysqli_fetch_assoc($result);
+        }
+        return null;
+    }
+
+    // Normaliser un numero de telephone (supporte formats locaux Maroc 0X... et +212...)
+    public static function normaliserTelephone($telephone) {
+        $tel = preg_replace('/[^0-9+]/', '', trim((string)$telephone));
+        if ($tel === '') {
+            return '';
+        }
+        // 0XXXXXXXXX (Maroc local, 10 chiffres) -> +212XXXXXXXXX
+        if (preg_match('/^0([5-7][0-9]{8})$/', $tel, $m)) {
+            return '+212' . $m[1];
+        }
+        // 00212XXXXXXXXX -> +212XXXXXXXXX
+        if (preg_match('/^00212([5-7][0-9]{8})$/', $tel, $m)) {
+            return '+212' . $m[1];
+        }
+        // 212XXXXXXXXX (sans +) -> +212XXXXXXXXX
+        if (preg_match('/^212([5-7][0-9]{8})$/', $tel, $m)) {
+            return '+212' . $m[1];
+        }
+        return $tel;
+    }
+
+    // Sélectionner un utilisateur par téléphone
+    public static function selectUtilisateurByTelephone($tableName, $conn, $telephone) {
+        $telephone = self::normaliserTelephone($telephone);
+        $telephone = mysqli_real_escape_string($conn, $telephone);
+        $sql = "SELECT * FROM $tableName WHERE telephone='$telephone' LIMIT 1";
         $result = mysqli_query($conn, $sql);
         if ($result) {
             return mysqli_fetch_assoc($result);

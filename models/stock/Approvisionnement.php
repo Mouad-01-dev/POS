@@ -17,7 +17,7 @@ class Approvisionnement {
         $this->prix_achat = $prix_achat;
     }
 
-    // Enregistrer un approvisionnement + augmenter stock + cr?er mouvement (transaction)
+    // Enregistrer un approvisionnement + augmenter stock + créer mouvement (transaction)
     public function insertApprovisionnement($conn) {
         $produitId = intval($this->produit_id);
         $fournisseurId = intval($this->fournisseur_id);
@@ -41,7 +41,7 @@ class Approvisionnement {
 
         if ($ok1 && $ok2 && $ok3) {
             mysqli_commit($conn);
-            self::$successMsg = "Approvisionnement enregistr? avec succ?s.";
+            self::$successMsg = "Approvisionnement enregistré avec succès.";
             return true;
         } else {
             mysqli_rollback($conn);

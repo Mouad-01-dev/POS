@@ -1,61 +1,132 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ticket #<?php echo intval($vente['id']); ?></title>
-  <style>
-    body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:20px; }
-    .ticket { max-width: 380px; margin:0 auto; background:white; padding:20px; border:1px solid #ddd; }
-    h1 { text-align:center; margin:0; font-size:24px; color:#2563EB; }
-    .center { text-align:center; }
-    .muted { color:#666; font-size:12px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
-    th,td { padding:4px 0; border-bottom:1px dashed #ddd; }
-    .right { text-align:right; }
-    .total { font-size:16px; font-weight:bold; }
-    .actions { text-align:center; margin-top:15px; }
-    .btn { background:#2563EB; color:white; border:none; padding:8px 14px; border-radius:4px; cursor:pointer; text-decoration:none; }
-    @media print { .actions { display:none; } body { background:white; padding:0; } .ticket { border:none; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket #<?php echo intval($vente['id']); ?> — Sellio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script src="../../assets/js/ui.js" defer></script>
 </head>
 <body>
-  <div class="ticket">
-    <h1>Sellio</h1>
-    <p class="center muted">Ticket de vente #<?php echo intval($vente['id']); ?></p>
-    <p class="muted">Date : <?php echo htmlspecialchars($vente['date_vente']); ?><br>
-    Caissier : <?php echo htmlspecialchars($vente['caissier_nom']); ?><br>
-    Client : <?php echo htmlspecialchars($vente['client_nom'] ? $vente['client_nom'] : 'Vente comptoir'); ?></p>
+<a class="skip-link" href="#ticketFinal">Aller au ticket</a>
 
-    <table>
-      <thead><tr><th>Article</th><th>Qt?</th><th class="right">PU</th><th class="right">Total</th></tr></thead>
-      <tbody>
-        <?php foreach ($lignes as $l) { $st = floatval($l['prix_unitaire']) * intval($l['quantite']); ?>
-        <tr>
-          <td><?php echo htmlspecialchars($l['produit_nom']); ?></td>
-          <td><?php echo intval($l['quantite']); ?></td>
-          <td class="right"><?php echo number_format($l['prix_unitaire'],2,',',' '); ?></td>
-          <td class="right"><?php echo number_format($st,2,',',' '); ?></td>
-        </tr>
-        <?php } ?>
-      </tbody>
-    </table>
+<?php
+$modeLabel = 'Espèces';
+if ($paiement && $paiement['mode'] === 'carte') { $modeLabel = 'Carte'; }
+$nbArticles = 0;
+foreach ($lignes as $l) { $nbArticles += intval($l['quantite']); }
+?>
 
-    <table style="margin-top:10px;">
-      <tr><td>Remise</td><td class="right"><?php echo number_format($vente['remise'],2,',',' '); ?> DH</td></tr>
-      <tr class="total"><td>TOTAL</td><td class="right"><?php echo number_format($vente['total'],2,',',' '); ?> DH</td></tr>
-      <?php if ($paiement) { ?>
-      <tr><td>Mode</td><td class="right"><?php echo htmlspecialchars($paiement['mode']); ?></td></tr>
-      <tr><td>Re?u</td><td class="right"><?php echo number_format($paiement['montant_recu'],2,',',' '); ?> DH</td></tr>
-      <tr><td>Monnaie</td><td class="right"><?php echo number_format($paiement['monnaie_rendue'],2,',',' '); ?> DH</td></tr>
-      <?php } ?>
-    </table>
+<main class="ticket-page">
+    <div class="ticket-bar no-print">
+        <div>
+            <p class="eyebrow">Vente <?php echo str_pad(intval($vente['id']), 4, '0', STR_PAD_LEFT); ?> · Caisse <?php echo intval($vente['caisse_id']); ?></p>
+            <h1 class="page-titre">Ticket imprimé</h1>
+            <p class="page-sous">
+                <?php echo number_format($vente['total'], 2, ',', ' '); ?> DH ·
+                <?php echo htmlspecialchars($modeLabel); ?> ·
+                <?php echo date('d/m/Y', strtotime($vente['date_vente'])); ?> ·
+                <span data-clock>--:--:--</span>
+            </p>
+        </div>
 
-    <p class="center muted" style="margin-top:16px;">Merci de votre visite !<br>Sellio - POS</p>
-  </div>
-  <div class="actions">
-    <button class="btn" onclick="window.print()">Imprimer</button>
-    <a class="btn" href="../../controllers/caissier/vente.php" style="background:#0F172A;">Nouvelle vente</a>
-  </div>
+        <div class="cluster">
+            <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'client') { ?>
+                <a class="bouton bouton--sm" href="../../controllers/client/achat_read.php"><span aria-hidden="true">←</span> Mes achats</a>
+            <?php } else { ?>
+                <a class="bouton bouton--sm" href="../../controllers/caissier/vente.php"><span aria-hidden="true">←</span> Caisse</a>
+            <?php } ?>
+            <button class="bouton bouton--sm" id="replayBtn" type="button">Rejouer</button>
+            <button class="bouton bouton--sm bouton--primaire" id="printBtn" type="button">Imprimer</button>
+        </div>
+    </div>
+
+    <div class="ticket-scene">
+        <article class="ticket-print" id="ticketFinal" aria-label="Ticket de vente <?php echo intval($vente['id']); ?>">
+            <div class="center print-ligne" data-print-line>
+                <p class="eyebrow">Sellio · Caisse <?php echo intval($vente['caisse_id']); ?></p>
+                <p class="ticket-titre" style="margin-top:4px;">Ticket <?php echo str_pad(intval($vente['id']), 4, '0', STR_PAD_LEFT); ?></p>
+                <p class="tiny mono muted"><?php echo date('d/m/Y H:i', strtotime($vente['date_vente'])); ?></p>
+                <p class="tiny mono muted">Caissier · <?php echo htmlspecialchars($vente['caissier_nom']); ?></p>
+                <p class="tiny mono muted">Client · <?php echo htmlspecialchars($vente['client_nom'] ? $vente['client_nom'] : 'Vente comptoir'); ?></p>
+            </div>
+
+            <hr class="rule" style="margin:12px 0;">
+
+            <?php foreach ($lignes as $l) { $st = floatval($l['prix_unitaire']) * intval($l['quantite']); ?>
+                <div class="print-row print-ligne" data-print-line>
+                    <span><?php echo htmlspecialchars($l['produit_nom']); ?> <span class="muted">×<?php echo intval($l['quantite']); ?></span></span>
+                    <span><?php echo number_format($st, 2, ',', ' '); ?></span>
+                </div>
+            <?php } ?>
+
+            <hr class="rule" style="margin:10px 0;">
+
+            <div class="print-row print-ligne" data-print-line>
+                <span>Articles</span>
+                <span><?php echo intval($nbArticles); ?></span>
+            </div>
+            <div class="print-row print-ligne" data-print-line>
+                <span>Remise</span>
+                <span><?php echo number_format($vente['remise'], 2, ',', ' '); ?></span>
+            </div>
+
+            <div class="ticket-total print-ligne" data-print-line>
+                <span class="ticket-total__label">Total TTC</span>
+                <span class="ticket-total__valeur"><?php echo number_format($vente['total'], 2, ',', ' '); ?> <small>DH</small></span>
+            </div>
+
+            <?php if ($paiement) { ?>
+                <div class="print-row print-ligne" data-print-line>
+                    <span><?php echo htmlspecialchars($modeLabel); ?></span>
+                    <span><?php echo number_format($paiement['montant_recu'], 2, ',', ' '); ?></span>
+                </div>
+                <div class="print-row print-ligne" data-print-line>
+                    <span>Rendu</span>
+                    <span><?php echo number_format($paiement['monnaie_rendue'], 2, ',', ' '); ?></span>
+                </div>
+            <?php } ?>
+
+            <div class="center print-ligne" data-print-line style="margin-top:14px;">
+                <span class="tampon tampon--plein">Payé</span>
+            </div>
+
+            <div class="center print-ligne" data-print-line style="margin-top:14px;">
+                <span class="barcode barcode--fin" aria-hidden="true"></span>
+                <p class="tiny mono muted" style="margin-top:5px;"><?php echo str_pad(intval($vente['id']), 4, '0', STR_PAD_LEFT); ?> · <?php echo htmlspecialchars(!empty($lignes[0]['code_barres']) ? $lignes[0]['code_barres'] : 'SELLIO'); ?></p>
+            </div>
+
+            <p class="ticket-pied print-ligne" data-print-line>Merci · À bientôt chez Sellio</p>
+
+            <div class="ticket-zigzag print-ligne" data-print-line aria-hidden="true"></div>
+        </article>
+
+        <p class="ticket-note no-print">Papier 80 mm · dentelure · conserver 6 mois</p>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var ticket = document.getElementById('ticketFinal');
+        var replay = document.getElementById('replayBtn');
+        var print = document.getElementById('printBtn');
+
+        function play() {
+            if (window.Sellio && ticket) window.Sellio.printTicket(ticket);
+        }
+
+        window.setTimeout(play, 260);
+        if (replay) replay.addEventListener('click', play);
+        if (print) {
+            print.addEventListener('click', function () {
+                play();
+                window.setTimeout(function () { window.print(); }, 260);
+            });
+        }
+    });
+</script>
 </body>
 </html>

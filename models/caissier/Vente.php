@@ -3,7 +3,7 @@ class Vente {
     public static $errorMsg = "";
     public static $successMsg = "";
 
-    // Enregistrer une vente compl?te en transaction
+    // Enregistrer une vente complète en transaction
     public static function enregistrerVente($conn, $caisseId, $caissierId, $clientId, $remise, $panier, $modePaiement, $montantRecu) {
         $caisseId = intval($caisseId);
         $caissierId = intval($caissierId);
@@ -24,7 +24,7 @@ class Vente {
         $total = $total - $remise;
         if ($total < 0) $total = 0;
 
-        // V?rifier stock
+        // Vérifier stock
         foreach ($panier as $item) {
             $pid = intval($item['id']);
             $qte = intval($item['quantite']);
@@ -38,7 +38,7 @@ class Vente {
             }
         }
 
-        // Ins?rer vente
+        // Insérer vente
         $sqlV = "INSERT INTO ventes (date_vente, total, remise, caisse_id, caissier_id, client_id) VALUES (NOW(), $total, $remise, $caisseId, $caissierId, $clientIdSql)";
         $okV = mysqli_query($conn, $sqlV);
         if (!$okV) { mysqli_rollback($conn); self::$errorMsg = "Erreur vente."; return 0; }
@@ -65,11 +65,11 @@ class Vente {
         $okP = mysqli_query($conn, "INSERT INTO paiements (vente_id, mode, montant_recu, monnaie_rendue) VALUES ($venteId, '$modePaiement', $montantRecu, $monnaie)");
         if (!$okP) { mysqli_rollback($conn); self::$errorMsg = "Erreur paiement."; return 0; }
 
-        // Points fid?lit? si client
+        // Points fidélité si client
         if ($clientIdSql !== "NULL") {
             $points = intval($total / 10); // 1 point pour 10 DH
             mysqli_query($conn, "UPDATE cartes_fidelite SET points = points + $points WHERE client_id = $clientIdSql");
-            // Mise ? jour niveau
+            // Mise à jour niveau
             $resC = mysqli_query($conn, "SELECT points FROM cartes_fidelite WHERE client_id=$clientIdSql");
             $carte = mysqli_fetch_assoc($resC);
             if ($carte) {
@@ -83,7 +83,7 @@ class Vente {
         }
 
         mysqli_commit($conn);
-        self::$successMsg = "Vente enregistr?e avec succ?s.";
+        self::$successMsg = "Vente enregistrée avec succès.";
         return $venteId;
     }
 

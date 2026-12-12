@@ -39,7 +39,7 @@ class Produit {
         $sql = "INSERT INTO $tableName (nom, code_barres, prix_achat, prix_vente, stock, seuil_alerte, date_peremption, image, categorie_id)
                 VALUES ('$nom', '$code', $prixAchat, $prixVente, $stock, $seuil, $datePeremption, '$image', $categorieId)";
         if (mysqli_query($conn, $sql)) {
-            self::$successMsg = "Produit ajout? avec succ?s.";
+            self::$successMsg = "Produit ajout? avec succès.";
             return mysqli_insert_id($conn);
         } else {
             self::$errorMsg = "Erreur : " . mysqli_error($conn);
@@ -85,7 +85,7 @@ class Produit {
 
         $sql = "UPDATE $tableName SET nom='$nom', code_barres='$code', prix_achat=$prixAchat, prix_vente=$prixVente, stock=$stock, seuil_alerte=$seuil, date_peremption=$datePeremption, image='$image', categorie_id=$categorieId WHERE id=$id";
         if (mysqli_query($conn, $sql)) {
-            self::$successMsg = "Produit modifi? avec succ?s.";
+            self::$successMsg = "Produit modifié avec succès.";
         } else {
             self::$errorMsg = "Erreur : " . mysqli_error($conn);
         }
@@ -95,13 +95,13 @@ class Produit {
         $id = intval($id);
         $sql = "DELETE FROM $tableName WHERE id=$id";
         if (mysqli_query($conn, $sql)) {
-            self::$successMsg = "Produit supprim? avec succ?s.";
+            self::$successMsg = "Produit supprim? avec succès.";
         } else {
             self::$errorMsg = "Erreur : " . mysqli_error($conn);
         }
     }
 
-    // G?n?rer un code-barres unique ? 12 chiffres
+    // Générer un code-barres unique à 12 chiffres
     public static function genererCodeBarres($conn) {
         $ok = false;
         $code = '';

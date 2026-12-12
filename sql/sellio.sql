@@ -1,4 +1,4 @@
-﻿-- ============================================
+-- ============================================
 -- Sellio - Script SQL (MPD)
 -- Base de données MySQL (utf8mb4)
 -- ============================================
@@ -14,6 +14,7 @@ CREATE TABLE utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
+    telephone VARCHAR(30) NULL UNIQUE,
     mot_de_passe VARCHAR(255) NOT NULL,
     role ENUM('admin','stock','caissier','client') NOT NULL,
     actif TINYINT(1) NOT NULL DEFAULT 1,
@@ -289,21 +290,21 @@ INSERT INTO parametres (id, nom_magasin, adresse, telephone, taux_tva, devise, l
 
 -- Produits (15) - stocks ajustés pour rester cohérents après ventes de test
 INSERT INTO produits (id, nom, code_barres, prix_achat, prix_vente, stock, seuil_alerte, date_peremption, image, categorie_id) VALUES
-1 'Eau minérale 1.5L',        '100000000001',  3.00,  5.00, 45, 10, '2027-01-01', NULL, 1),
-2 'Jus d''orange 1L',          '100000000002',  6.00,  9.00, 41,  8, '2026-12-01', NULL, 1),
-3 'Soda Cola 1L',              '100000000003',  5.00,  8.00, 41,  8, '2026-11-15', NULL, 1),
-4 'Lait UHT 1L',               '100000000004',  7.00, 10.00, 44, 10, '2026-08-20', NULL, 2),
-5 'Sucre 1kg',                 '100000000005',  8.00, 11.00, 41, 10, '2028-01-01', NULL, 2),
-6 'Farine 1kg',                '100000000006',  4.00,  6.00, 41, 10, '2027-06-01', NULL, 2),
-7 'Riz 1kg',                   '100000000007',  9.00, 13.00, 44, 10, '2028-03-01', NULL, 2),
-8 'Huile 1L',                  '100000000008', 14.00, 19.00, 41,  6, '2027-05-01', NULL, 2),
-9 'Savon',                     '100000000009',  3.00,  5.00, 41, 10, NULL,         NULL, 3),
-10'Shampoing',                 '100000000010', 18.00, 25.00, 44,  5, '2028-01-01', NULL, 3),
-11'Dentifrice',                '100000000011', 10.00, 15.00, 42,  6, '2027-09-01', NULL, 3),
-12'Biscuits',                  '100000000012',  6.00,  9.00, 44,  8, '2026-10-01', NULL, 4),
-13'Chips',                     '100000000013',  4.00,  7.00, 46,  8, '2026-09-15', NULL, 4),
-14'Chocolat',                  '100000000014',  7.00, 11.00, 44,  8, '2026-12-20', NULL, 4),
-15'Yaourt pack',               '100000000015',  8.00, 12.00, 44,  6, '2026-05-20', NULL, 2);
+(1, 'Eau minérale 1.5L',        '100000000001',  3.00,  5.00, 45, 10, '2027-01-01', NULL, 1),
+(2, 'Jus d''orange 1L',          '100000000002',  6.00,  9.00, 41,  8, '2026-12-01', NULL, 1),
+(3, 'Soda Cola 1L',              '100000000003',  5.00,  8.00, 41,  8, '2026-11-15', NULL, 1),
+(4, 'Lait UHT 1L',               '100000000004',  7.00, 10.00, 44, 10, '2026-08-20', NULL, 2),
+(5, 'Sucre 1kg',                 '100000000005',  8.00, 11.00, 41, 10, '2028-01-01', NULL, 2),
+(6, 'Farine 1kg',                '100000000006',  4.00,  6.00, 41, 10, '2027-06-01', NULL, 2),
+(7, 'Riz 1kg',                   '100000000007',  9.00, 13.00, 44, 10, '2028-03-01', NULL, 2),
+(8, 'Huile 1L',                  '100000000008', 14.00, 19.00, 41,  6, '2027-05-01', NULL, 2),
+(9, 'Savon',                     '100000000009',  3.00,  5.00, 41, 10, NULL,         NULL, 3),
+(10, 'Shampoing',                 '100000000010', 18.00, 25.00, 44,  5, '2028-01-01', NULL, 3),
+(11, 'Dentifrice',                '100000000011', 10.00, 15.00, 42,  6, '2027-09-01', NULL, 3),
+(12, 'Biscuits',                  '100000000012',  6.00,  9.00, 44,  8, '2026-10-01', NULL, 4),
+(13, 'Chips',                     '100000000013',  4.00,  7.00, 46,  8, '2026-09-15', NULL, 4),
+(14, 'Chocolat',                  '100000000014',  7.00, 11.00, 44,  8, '2026-12-20', NULL, 4),
+(15, 'Yaourt pack',               '100000000015',  8.00, 12.00, 44,  6, '2026-05-20', NULL, 2);
 
 -- Approvisionnements initiaux
 INSERT INTO approvisionnements (id, produit_id, fournisseur_id, gestionnaire_id, quantite, prix_achat, date_appro) VALUES

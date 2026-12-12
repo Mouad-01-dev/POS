@@ -12,7 +12,7 @@ $conn = $connObj->conn;
 if (isset($_GET['idDeleted'])) {
     $id = intval($_GET['idDeleted']);
 
-    // Emp?cher la suppression de son propre compte
+    // Empêcher la suppression de son propre compte
     if ($id == intval($_SESSION['user_id'])) {
         header("Location: utilisateur_read.php?error=self");
         exit;

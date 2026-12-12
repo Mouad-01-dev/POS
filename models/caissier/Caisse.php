@@ -14,11 +14,11 @@ class Caisse {
     public static function ouvrirCaisse($conn, $caissierId, $fondInitial) {
         $caissierId = intval($caissierId);
         $fond = floatval($fondInitial);
-        // v?rifier si d?j? ouverte
+        // vérifier si déjà ouverte
         $ouverte = self::getCaisseOuverte($conn, $caissierId);
-        if ($ouverte) { self::$errorMsg = "Une caisse est d?j? ouverte."; return false; }
+        if ($ouverte) { self::$errorMsg = "Une caisse est déjà ouverte."; return false; }
         $sql = "INSERT INTO caisses (caissier_id, date_ouverture, fond_initial, total_encaisse, ecart) VALUES ($caissierId, NOW(), $fond, 0, 0)";
-        if (mysqli_query($conn, $sql)) { self::$successMsg = "Caisse ouverte avec succ?s."; return true; }
+        if (mysqli_query($conn, $sql)) { self::$successMsg = "Caisse ouverte avec succès."; return true; }
         self::$errorMsg = "Erreur : " . mysqli_error($conn);
         return false;
     }
@@ -30,7 +30,7 @@ class Caisse {
         $res = mysqli_query($conn, "SELECT COALESCE(SUM(total),0) as total FROM ventes WHERE caisse_id=$caisseId");
         $row = mysqli_fetch_assoc($res);
         $totalVentes = $row ? floatval($row['total']) : 0;
-        // r?cup?rer fond initial
+        // récupérer fond initial
         $res2 = mysqli_query($conn, "SELECT fond_initial FROM caisses WHERE id=$caisseId");
         $c = mysqli_fetch_assoc($res2);
         $fond = $c ? floatval($c['fond_initial']) : 0;
@@ -38,7 +38,7 @@ class Caisse {
         $ecart = $montantReel - $theorique;
         $sql = "UPDATE caisses SET date_fermeture=NOW(), total_encaisse=$totalVentes, ecart=$ecart WHERE id=$caisseId";
         if (mysqli_query($conn, $sql)) {
-            self::$successMsg = "Caisse ferm?e. Total ventes: " . number_format($totalVentes,2,',',' ') . " DH. ?cart: " . number_format($ecart,2,',',' ') . " DH.";
+            self::$successMsg = "Caisse fermée. Total ventes: " . number_format($totalVentes,2,',',' ') . " DH. écart : " . number_format($ecart,2,',',' ') . " DH.";
             return true;
         }
         self::$errorMsg = "Erreur : " . mysqli_error($conn);

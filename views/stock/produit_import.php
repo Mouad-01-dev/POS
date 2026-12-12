@@ -1,17 +1,49 @@
 <?php include('../../includes/header_stock.php'); ?>
-<div class="mb-6"><h1 class="text-2xl font-bold" style="color:#0F172A;">Importer des produits (CSV)</h1><p class="text-sm text-gray-500">Format: nom,code_barres,prix_achat,prix_vente,stock,seuil_alerte,date_peremption,categorie_id</p></div>
-<?php if (!empty($errorMesage)) { ?><div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#dc2626;"><?php echo htmlspecialchars($errorMesage); ?></div><?php } ?>
-<?php if (!empty($successMesage)) { ?><div class="mb-4 p-3 rounded text-sm text-white" style="background-color:#16a34a;"><?php echo htmlspecialchars($successMesage); ?></div><?php } ?>
-<div class="bg-white rounded shadow p-6 max-w-xl">
-  <form method="post" action="" enctype="multipart/form-data">
-    <div class="mb-4">
-      <label class="block text-sm font-medium mb-1">Fichier CSV</label>
-      <input type="file" name="csv" accept=".csv" class="w-full border border-gray-300 rounded px-3 py-2" required>
+
+<div class="page-entete">
+    <div>
+        <p class="eyebrow">L'étagère / Import</p>
+        <h2 class="page-titre">Importer des produits</h2>
+        <p class="page-sous">Ajout en masse de références depuis un fichier CSV.</p>
     </div>
-    <div class="flex gap-3">
-      <button type="submit" name="submit" value="Importer" class="text-white px-4 py-2 rounded" style="background-color:#2563EB;">Importer</button>
-      <a href="../../controllers/stock/produit_read.php" class="px-4 py-2 rounded border">Retour</a>
+    <div class="page-actions">
+        <a href="../../controllers/stock/produit_read.php" class="bouton bouton--sm"><span aria-hidden="true">←</span> Retour aux produits</a>
     </div>
-  </form>
 </div>
+
+<?php if (!empty($errorMesage)) { ?>
+    <div class="auth-alert error" role="alert"><?php echo htmlspecialchars($errorMesage); ?></div>
+<?php } ?>
+<?php if (!empty($successMesage)) { ?>
+    <div class="auth-alert success" role="status"><?php echo htmlspecialchars($successMesage); ?></div>
+<?php } ?>
+
+<section class="panel form-large">
+    <header class="panel-entete">
+        <div>
+            <h3 class="panel-titre">Fichier CSV</h3>
+            <p class="panel-sous">Séparateur virgule · une ligne par produit</p>
+        </div>
+        <span class="etat etat--pointille">Import</span>
+    </header>
+
+    <div class="panel-corps">
+        <p class="champ-note mono" style="margin-bottom:14px;">
+            nom, code_barres, prix_achat, prix_vente, stock, seuil_alerte, date_peremption, categorie_id
+        </p>
+
+        <form method="post" action="" enctype="multipart/form-data">
+            <div class="champ-groupe">
+                <label class="champ-label" for="csv">Fichier CSV</label>
+                <input type="file" id="csv" name="csv" class="champ" accept=".csv" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" name="submit" value="Importer" class="bouton bouton--primaire">Importer</button>
+                <a href="../../controllers/stock/produit_read.php" class="bouton bouton--ligne">Retour</a>
+            </div>
+        </form>
+    </div>
+</section>
+
 <?php include('../../includes/footer_stock.php'); ?>

@@ -15,7 +15,7 @@ if (isset($_GET['id'])) {
     if ($user != null) {
         $nouvelEtat = (intval($user['actif']) == 1) ? 0 : 1;
         Utilisateur::setActif('utilisateurs', $conn, $id, $nouvelEtat);
-        $etatTxt = ($nouvelEtat == 1) ? 'activ?' : 'd?sactiv?';
+        $etatTxt = ($nouvelEtat == 1) ? 'actif' : 'désactivé';
         ajouterJournal($conn, 'Activation utilisateur', 'Utilisateur ID ' . $id . ' ' . $etatTxt);
     }
 }

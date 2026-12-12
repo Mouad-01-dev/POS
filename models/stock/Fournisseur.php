@@ -18,7 +18,7 @@ class Fournisseur {
         $tel = mysqli_real_escape_string($conn, $this->telephone);
         $adresse = mysqli_real_escape_string($conn, $this->adresse);
         $sql = "INSERT INTO $tableName (nom, telephone, adresse) VALUES ('$nom', '$tel', '$adresse')";
-        if (mysqli_query($conn, $sql)) { self::$successMsg = "Fournisseur ajout? avec succ?s."; }
+        if (mysqli_query($conn, $sql)) { self::$successMsg = "Fournisseur ajout? avec succès."; }
         else { self::$errorMsg = "Erreur : " . mysqli_error($conn); }
     }
 
@@ -43,7 +43,7 @@ class Fournisseur {
         $tel = mysqli_real_escape_string($conn, $fournisseur->telephone);
         $adresse = mysqli_real_escape_string($conn, $fournisseur->adresse);
         $sql = "UPDATE $tableName SET nom='$nom', telephone='$tel', adresse='$adresse' WHERE id=$id";
-        if (mysqli_query($conn, $sql)) { self::$successMsg = "Fournisseur modifi? avec succ?s."; }
+        if (mysqli_query($conn, $sql)) { self::$successMsg = "Fournisseur modifié avec succès."; }
         else { self::$errorMsg = "Erreur : " . mysqli_error($conn); }
     }
 
