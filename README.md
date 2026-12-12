@@ -53,21 +53,7 @@ oot
 
 Les mots de passe sont stock?s hach?s (password_hash / password_verify).
 
-## 5. Structure du projet (MVC simple, style TP)
 
-`
-pos/
-??? index.php                 # Point d'entr?e (inclut le login)
-??? database.php              # Cr?ation BDD + tables + donn?es test (ex?cuter 1 fois)
-??? config/Connection.php     # Classe Connection (mysqli)
-??? models/                   # Utilisateur + admin/stock/caissier/client
-??? controllers/              # login/logout/inscription + scripts par r?le
-??? views/                    # auth + vues par r?le
-??? includes/                 # auth.php, headers/footers par r?le
-??? assets/                   # css, js (admin/stock/caissier/client), uploads
-??? sql/sellio.sql            # Script SQL (MPD)
-??? docs/                     # Conception (MCD/MLD/UML/cas d'utilisation/s?quences)
-`
 
 ## 6. Fonctionnalit?s principales
 
@@ -85,15 +71,6 @@ pos/
 - S?curit? : sessions, expiration 30 min, contr?le de r?le (includes/auth.php), mots de passe hach?s, mysqli_real_escape_string + intval/floatval, htmlspecialchars ? l'affichage.
 - Pour r?initialiser : r?-ex?cuter database.php (ou r?-importer sql/sellio.sql).
 
-## 8. Git / GitHub
 
-`ash
-git init
-git add .
-git commit -m "Initial commit - Sellio POS"
-# puis ajouter un remote GitHub :
-# git remote add origin https://github.com/<user>/<repo>.git
-# git push -u origin master
-`
 
 Un fichier .gitignore est fourni (uploads, fichiers OS/IDE).
